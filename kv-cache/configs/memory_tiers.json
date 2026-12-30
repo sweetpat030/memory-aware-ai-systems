@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "parameter_type": "Literature / Assumed Modeling Parameters (NOT measured on real GPU/CXL hardware)",
+    "topology_assumption": "Conservative GPU <-> PCIe <-> Host CPU/DRAM <-> CXL Type 3 Memory path. GPU is NOT assumed to issue direct load/store accesses to CXL Type 3 memory; CXL transfers pass through Host staging / PCIe DMA unless explicitly toggled in a sensitivity study."
+  },
+  "tiers": {
+    "tier0_hbm": {
+      "name": "GPU HBM",
+      "tier_id": 0,
+      "capacity_gib": 24.0,
+      "effective_bandwidth_gbps": 900.0,
+      "access_latency_ns": 100.0,
+      "transfer_setup_latency_us": 0.0,
+      "transfer_path": "On-package GPU HBM",
+      "notes": "Conservative effective HBM bandwidth assumption (below theoretical peak); not measured locally."
+    },
+    "tier1_host_dram": {
+      "name": "Host DRAM",
+      "tier_id": 1,
+      "capacity_gib": 64.0,
+      "effective_bandwidth_gbps": 24.0,
+      "access_latency_ns": 90.0,
+      "transfer_setup_latency_us": 15.0,
+      "transfer_path": "GPU HBM <-> PCIe Gen4/5 DMA <-> Host DRAM (pinned staging)",
+      "notes": "Effective GPU-Host PCIe transfer bandwidth assumption; local CPU memory access latency ~80-100 ns."
+    },
+    "tier2_cxl": {
+      "name": "CXL Type 3 Memory",
+      "tier_id": 2,
+      "capacity_gib": 256.0,
+      "effective_bandwidth_gbps": 16.0,
+      "access_latency_ns": 250.0,
+      "transfer_setup_latency_us": 30.0,
+      "staging_copy_overhead_gbps": 40.0,
+      "requires_host_staging": true,
+      "transfer_path": "GPU HBM <-> PCIe DMA <-> Host DRAM Staging <-> CPU Load/Store / CXL.mem <-> CXL Type 3 Memory",
+      "notes": "Conservative assumed effective bandwidth and latency for CXL Type 3 memory expander; swept across multiple assumptions in Experiment C."
+    }
+  }
+}

@@ -1,0 +1,65 @@
+2026-12-30 | Windows x64 | selected output, working paths omitted | Python 3.11.9
+
+cleankv-ctest | exit=0
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: test_kv_block_manager
+1: Test timeout computed to be: 9999879
+1: [PASS] allocate_and_logical_to_physical_lookup
+1: [PASS] append_token_reuses_tail_block_until_full
+1: [PASS] release_and_block_reuse
+1: [PASS] capacity_exhaustion_rollback_preserves_sequence
+1: [PASS] double_free_and_invalid_access_protection
+1: [PASS] active_block_cannot_be_dropped
+1: [PASS] lru_ordering_for_active_offload
+1: [PASS] backing_memory_integrity_across_hbm_dram_cxl
+1: [PASS] full_attention_decode_reloads_all_historical_blocks
+1: [PASS] prefix_cache_sharing_and_safe_eviction
+1: [PASS] invalid_config_throws
+1: [PASS] prepare_decode_rejects_sequence_exceeding_hbm
+1: [PASS] reload_swaps_when_both_tiers_full
+1:
+1: Summary: 13 passed, 0 failed.
+1/2 Test #1: test_kv_block_manager ............   Passed    0.13 sec
+test 2
+    Start 2: cpp_toolchain_smoke
+2: Test timeout computed to be: 9999879
+2: cxl-kv-cache-sim: C++17 toolchain smoke test passed (block_tokens=16)
+2/2 Test #2: cpp_toolchain_smoke ..............   Passed    0.05 sec
+100% tests passed, 0 tests failed out of 2
+Total Test time (real) =   0.20 sec
+
+cleankv-afterbuild | exit=0
+......................                                                   [100%]
+22 passed in 0.82s
+
+cleankv-sim | exit=0
+================================================================================
+Completed Experiments A-D + Roofline Analysis
+  Exp A rows       : 30 [Analytical Estimate]
+  Exp B rows       : 36 [Analytical Estimate]
+  Exp C rows       : 81 [Analytical Estimate]
+  Exp D rows       : 12 [Simulated Result - C++17 Replay]
+  Roofline points  : 19 [Analytical Estimate]
+--------------------------------------------------------------------------------
+Experiment D Policy Comparison Summary (C++17 KVBlockManager Replay):
+Scenario             | Policy               | Admit   | KV(GiB) | Xfer(GiB) | Offl  | Reld  | Round(ms)
+--------------------------------------------------------------------------------------------------
+dram_pressure        | hbm_only             | 14/20   |    7.00 |      0.00 |     0 |     0 |      26.1
+dram_pressure        | hbm_dram             | 20/20   |   10.00 |     83.00 |  2752 |  2560 |     977.9
+dram_pressure        | hbm_dram_cxl         | 20/20   |   10.00 |     83.00 |  2752 |  2560 |     977.9
+dram_pressure        | hbm_dram_cxl_prefix  | 20/20   |   10.00 |     83.00 |  2752 |  2560 |     977.9
+cxl_capacity_spill   | hbm_only             |  7/24   |    7.00 |      0.00 |     0 |     0 |      26.2
+cxl_capacity_spill   | hbm_dram             | 15/24   |   15.00 |     68.00 |  2432 |  1920 |    1589.4
+cxl_capacity_spill   | hbm_dram_cxl         | 24/24   |   24.00 |    113.00 |  4160 |  3072 |    4595.6
+cxl_capacity_spill   | hbm_dram_cxl_prefix  | 24/24   |   24.00 |    113.00 |  4160 |  3072 |    4595.6
+shared_prefix_rag    | hbm_only             |  7/24   |    7.00 |      0.00 |     0 |     0 |      26.2
+shared_prefix_rag    | hbm_dram             | 15/24   |   15.00 |     68.00 |  2432 |  1920 |    1589.4
+shared_prefix_rag    | hbm_dram_cxl         | 24/24   |   24.00 |    113.00 |  4160 |  3072 |    4595.6
+shared_prefix_rag    | hbm_dram_cxl_prefix  | 24/24   |   12.50 |     53.50 |  1888 |  1536 |    1268.8
+================================================================================

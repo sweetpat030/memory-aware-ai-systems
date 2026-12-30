@@ -1,0 +1,13 @@
+{
+  "passed": 140,
+  "total": 140,
+  "max_abs_error": 2.384185791015625e-07,
+  "seed": 20261101,
+  "rtol": 1e-05,
+  "atol": 1e-06,
+  "dtype": "FP32",
+  "batches": [
+    1,
+    8
+  ]
+}

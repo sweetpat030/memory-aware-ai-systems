@@ -1,0 +1,2 @@
+stage,part,period_ns,lut,ff,ramb18,dsp,routable,routed,route_errors,wns_ns,whs_ns,hold_failing_endpoints,ths_ns
+post_route_ooc,xc7a35tcpg236-1,10,328,142,2,0,349,349,0,0.156,-0.129,54,-4.337

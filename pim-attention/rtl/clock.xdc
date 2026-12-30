@@ -1,0 +1,5 @@
+create_clock -name core -period 10.000 [get_ports clk]
+set_property HD.CLK_SRC BUFGCTRL_X0Y0 [get_ports clk]
+set_input_delay 1.0 -clock core [get_ports {cfg_* q* in_valid in_bank in_row* in_tag* out_ready}]
+set_output_delay 1.0 -clock core [get_ports {in_ready out_*valid out_tag* out_sum*}]
+set_false_path -from [get_ports rst_n]

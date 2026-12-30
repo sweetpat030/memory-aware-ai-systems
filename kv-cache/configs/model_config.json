@@ -1,0 +1,84 @@
+{
+  "metadata": {
+    "parameter_type": "Literature Parameters / Analytical Configuration",
+    "notes": "Model dimensions reflect standard public transformer architectures for analytical KV cache capacity and memory-tiering modeling. Weight sizes are approximate FP16/BF16 static parameter footprints excluding activations and allocator fragmentation."
+  },
+  "default_model": "llama3_8b_gqa_24g",
+  "models": {
+    "llama3_8b_gqa_24g": {
+      "name": "Llama-3-8B-like (GQA 4:1) on 24 GiB HBM",
+      "num_layers": 32,
+      "num_attention_heads": 32,
+      "num_kv_heads": 8,
+      "head_dim": 128,
+      "default_context_length": 4096,
+      "default_batch_size": 4,
+      "dtype": "fp16",
+      "available_hbm_gib": 24.0,
+      "model_weight_size_gib": 15.0,
+      "runtime_overhead_gib": 2.0,
+      "block_size_tokens": 16,
+      "source_note": "Literature architecture dimensions (32L, 32Q/8KV, d=128); 24 GiB GPU budget chosen to demonstrate HBM capacity pressure."
+    },
+    "llama3_8b_gqa_80g": {
+      "name": "Llama-3-8B-like (GQA 4:1) on 80 GiB HBM",
+      "num_layers": 32,
+      "num_attention_heads": 32,
+      "num_kv_heads": 8,
+      "head_dim": 128,
+      "default_context_length": 8192,
+      "default_batch_size": 8,
+      "dtype": "fp16",
+      "available_hbm_gib": 80.0,
+      "model_weight_size_gib": 15.0,
+      "runtime_overhead_gib": 4.0,
+      "block_size_tokens": 16,
+      "source_note": "Literature architecture dimensions (32L, 32Q/8KV, d=128); 80 GiB HBM-class accelerator budget."
+    },
+    "llama2_7b_mha_24g": {
+      "name": "Llama-2-7B-like (MHA 1:1) on 24 GiB HBM",
+      "num_layers": 32,
+      "num_attention_heads": 32,
+      "num_kv_heads": 32,
+      "head_dim": 128,
+      "default_context_length": 4096,
+      "default_batch_size": 1,
+      "dtype": "fp16",
+      "available_hbm_gib": 24.0,
+      "model_weight_size_gib": 12.6,
+      "runtime_overhead_gib": 2.0,
+      "block_size_tokens": 16,
+      "source_note": "Literature MHA baseline (32L, 32Q/32KV, d=128) for direct MHA vs GQA KV cache comparison."
+    },
+    "mqa_8b_24g": {
+      "name": "MQA-8B-like (MQA 32:1) on 24 GiB HBM",
+      "num_layers": 32,
+      "num_attention_heads": 32,
+      "num_kv_heads": 1,
+      "head_dim": 128,
+      "default_context_length": 8192,
+      "default_batch_size": 8,
+      "dtype": "fp16",
+      "available_hbm_gib": 24.0,
+      "model_weight_size_gib": 14.5,
+      "runtime_overhead_gib": 2.0,
+      "block_size_tokens": 16,
+      "source_note": "Synthetic MQA reference (32L, 32Q/1KV, d=128) for direct MHA/GQA/MQA KV scaling comparison."
+    },
+    "llama3_70b_gqa_80g_int8_weights": {
+      "name": "Llama-3-70B-like (GQA 8:1, ~65.5 GiB quantized weights) on 80 GiB HBM",
+      "num_layers": 80,
+      "num_attention_heads": 64,
+      "num_kv_heads": 8,
+      "head_dim": 128,
+      "default_context_length": 8192,
+      "default_batch_size": 4,
+      "dtype": "fp16",
+      "available_hbm_gib": 80.0,
+      "model_weight_size_gib": 65.5,
+      "runtime_overhead_gib": 4.5,
+      "block_size_tokens": 16,
+      "source_note": "Literature 70B dimensions (80L, 64Q/8KV, d=128) assuming ~INT8-class weight footprint (~65.5 GiB) with FP16 KV cache leaving ~10 GiB KV budget."
+    }
+  }
+}

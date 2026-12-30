@@ -1,0 +1,77 @@
+2026-12-30 | Windows x64 | selected output, working paths omitted | Python 3.11.9
+Icarus 12 devel driver exited 3221225477 after writing bytecode. VVP exits below are separate.
+
+pim-stage0 | exit=0
+........................................................................ [ 98%]
+.                                                                        [100%]
+73 passed in 0.87s
+
+pim-stage1 | exit=0
+Analytical estimates | time for one decode step in this batch
+ central via central    16.7976 us  link= 2,097,168 B  critical=external  fallback=none
+  hybrid via  hybrid     9.0125 us  link= 1,065,344 B  critical=external  fallback=none
+     pim via     pim    10.0582 us  link=     4,544 B  critical=local_compute  fallback=none
+Minimum modeled time: hybrid
+
+pim-stage2 | exit=0
+bank 0 [0 1] (m,l,u) (0.6931472, 1.5, array([4.5], dtype=float32))
+bank 1 [2] (m,l,u) (1.3862944, 1.0, array([10.], dtype=float32))
+dense [7.] partitioned [7.]
+central {'internal': 12, 'link_bytes': 28, 'ns': 80.90234375, 'logical_q': 0, 'physical_q': 0, 'metadata': 16, 'stats': 0, 'partial_v': 0, 'logits': 0}
+hybrid {'internal': 12, 'link_bytes': 52, 'ns': 261.396484375, 'logical_q': 4, 'physical_q': 2, 'metadata': 32, 'stats': 0, 'partial_v': 0, 'logits': 12}
+pim {'internal': 12, 'link_bytes': 58, 'ns': 311.3828125, 'logical_q': 4, 'physical_q': 2, 'metadata': 32, 'stats': 16, 'partial_v': 8, 'logits': 0}
+E1 99 checks, worst absolute 1.561070416267185e-07 max tolerance fraction 0.005146599535210189
+486 architecture rows, 162 paired configurations
+L 128 winner hybrid PIM 1378.88 ns, central/PIM 1.0423 fallback none
+L 512 winner pim PIM 2222.25 ns, central/PIM 2.0293 fallback none
+L 2048 winner pim PIM 5595.75 ns, central/PIM 3.0019 fallback none
+L 4096 winner pim PIM 10093.75 ns, central/PIM 3.2874 fallback none
+L 16384 winner pim PIM 37081.75 ns, central/PIM 3.5458 fallback none
+L 32768 winner pim PIM 73065.75 ns, central/PIM 3.5934 fallback none
+mapping contiguous winner hybrid PIM 10093.75 ns, central/PIM 0.9524 fallback none
+mapping stripe winner hybrid PIM 10093.75 ns, central/PIM 0.9524 fallback none
+mapping aware winner pim PIM 3945.11 ns, central/PIM 2.3858 fallback none
+mapping move_once winner pim PIM 175209.11 ns, central/PIM 1.0312 fallback none
+ablation base winner pim PIM 10093.75 ns, central/PIM 3.2874 fallback none
+ablation serial winner pim PIM 18029.75 ns, central/PIM 2.4052 fallback none
+ablation free_merge winner pim PIM 9700.88 ns, central/PIM 3.4205 fallback none
+ablation free_dispatch winner pim PIM 9913.75 ns, central/PIM 3.347 fallback none
+ablation unicast winner pim PIM 10121.75 ns, central/PIM 3.2783 fallback none
+ablation equal winner pim PIM 10093.75 ns, central/PIM 3.2874 fallback none
+ablation split winner central PIM 33181.76 ns, central/PIM 1.0 fallback split_KV
+ablation slow_softmax winner hybrid PIM 21286.75 ns, central/PIM 1.5588 fallback none
+ablation small winner hybrid PIM 1378.88 ns, central/PIM 1.0423 fallback none
+ablation slow_dot winner hybrid PIM 36169.38 ns, central/PIM 0.9174 fallback none
+ablation all_warm winner central PIM 10093.75 ns, central/PIM 0.4214 fallback none
+holdout h1 winner central PIM 7695.83 ns, central/PIM 0.8509 fallback none
+holdout h2 winner pim PIM 22138.02 ns, central/PIM 4.0124 fallback none
+holdout h3 winner hybrid PIM 78500.75 ns, central/PIM 1.5701 fallback none
+
+pim-stage3 | exit=0
+link 113.6583 pim to hybrid
+link 251.2791 hybrid to central
+local_mac 2.042 central to hybrid
+local_mac 8.6692 hybrid to pim
+merge_ns 1082.5376 pim to hybrid
+switch from central stripe to pim aware, first lower cost at 31 steps
+switch from hybrid stripe to pim aware, first lower cost at 36 steps
+switch from pim stripe to pim aware, first lower cost at 28 steps
+
+pim-original | exit=0
+Existing KV newest row L=1 max_abs=0 PASS
+Existing KV newest row L=17 max_abs=1.7881393e-07 PASS
+Existing KV newest row L=129 max_abs=5.9604645e-08 PASS
+Existing KV newest row L=1024 max_abs=5.2154064e-08 PASS
+
+pim-tb-sim | exit=0
+Isolated handshake analytical=20 simulated=20 cycles raw_sum=262144
+PIM_SIM_PASS sent=66 received=66 full_stalls=539 output_stalls=112 contention=48
+rtl/tb.sv:111: $finish called at 14380000 (1ps)
+
+Clean rebuild: Icarus components invoked directly with the original 2012 config.
+cleanpim-tb-pp exit=0
+cleanpim-tb-ivl exit=0
+cleanpim-tb-vvp exit=0
+Isolated handshake analytical=20 simulated=20 cycles raw_sum=262144
+PIM_SIM_PASS sent=66 received=66 full_stalls=539 output_stalls=112 contention=48
+rtl/tb.sv:111: $finish called at 14380000 (1ps)

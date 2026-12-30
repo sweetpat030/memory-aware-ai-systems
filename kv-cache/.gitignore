@@ -1,0 +1,19 @@
+# Build outputs
+build/
+*.exe
+*.obj
+*.pdb
+*.ilk
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.venv-linux/
+
+# IDE / OS
+.vscode/
+.vs/
+.DS_Store
+Thumbs.db

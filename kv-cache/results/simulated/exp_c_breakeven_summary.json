@@ -1,0 +1,22 @@
+{
+  "result_type": "Analytical Estimate",
+  "workload_context": "Llama-3-8B GQA FP16, ctx=8192, batch=16 (16 GiB KV: 7 GiB HBM + 5 GiB DRAM + 4 GiB CXL)",
+  "ideal_all_hbm_step_ms": 36.987,
+  "hbm_only_max_feasible_batch_on_24g": 7,
+  "hbm_only_b7_step_ms": 26.248,
+  "hbm_only_b7_throughput_tok_s": 266.69,
+  "definitions": {
+    "obj_1_pcie_staging_saturation": "Under conservative host-staged topology, CXL link stops being the slower hop once assumed_cxl_bw_gbps >= pcie_dram_bw_gbps (24.0 GB/s). Beyond 24 GB/s, PCIe DMA caps pipelined GPU<->CXL speed.",
+    "obj_2_latency_slo_500ms_at_30us_setup": {
+      "host_staged_serial_min_cxl_bw_gbps": null,
+      "host_staged_pipelined_min_cxl_bw_gbps": null,
+      "hypothetical_direct_cxl_min_cxl_bw_gbps": 32.0
+    },
+    "obj_3_latency_slo_600ms_at_30us_setup": {
+      "host_staged_serial_min_cxl_bw_gbps": null,
+      "host_staged_pipelined_min_cxl_bw_gbps": 24.0,
+      "hypothetical_direct_cxl_min_cxl_bw_gbps": 16.0
+    },
+    "obj_4_throughput_vs_hbm_only_b7": "For full-attention per-step reload of 9 GiB offloaded KV (5 GiB DRAM + 4 GiB CXL), HBM-only at batch=7 achieves 266.69 tok/s (26.25 ms/step). Batch=16 with 9 GiB reloaded per step requires step_ms <= 60.00 ms to match HBM-only throughput -> meaning PCIe/CXL effective BW would need to exceed ~180+ GB/s to beat HBM-only throughput on full-attention decode! Therefore CXL expansion improves *capacity / concurrency / context reach*, NOT raw token throughput under slow PCIe."
+  }
+}

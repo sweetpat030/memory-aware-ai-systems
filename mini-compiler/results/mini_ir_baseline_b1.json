@@ -1,0 +1,79 @@
+{
+  "input_name": "input_1",
+  "input_shape": [
+    1,
+    32
+  ],
+  "nodes": [
+    {
+      "name": "_0",
+      "op": "Linear",
+      "inputs": [
+        "input_1"
+      ],
+      "input_shape": [
+        1,
+        32
+      ],
+      "output_shape": [
+        1,
+        64
+      ],
+      "params_key": "0",
+      "matmul_flops": 4096,
+      "bias_adds": 64,
+      "relu_comparisons": 0,
+      "activation_bytes": 384,
+      "attrs": {
+        "in_features": 32,
+        "out_features": 64
+      }
+    },
+    {
+      "name": "_1",
+      "op": "ReLU",
+      "inputs": [
+        "_0"
+      ],
+      "input_shape": [
+        1,
+        64
+      ],
+      "output_shape": [
+        1,
+        64
+      ],
+      "params_key": null,
+      "matmul_flops": 0,
+      "bias_adds": 0,
+      "relu_comparisons": 64,
+      "activation_bytes": 512,
+      "attrs": {}
+    },
+    {
+      "name": "_2",
+      "op": "Linear",
+      "inputs": [
+        "_1"
+      ],
+      "input_shape": [
+        1,
+        64
+      ],
+      "output_shape": [
+        1,
+        16
+      ],
+      "params_key": "2",
+      "matmul_flops": 2048,
+      "bias_adds": 16,
+      "relu_comparisons": 0,
+      "activation_bytes": 320,
+      "attrs": {
+        "in_features": 64,
+        "out_features": 16
+      }
+    }
+  ],
+  "output_name": "_2"
+}

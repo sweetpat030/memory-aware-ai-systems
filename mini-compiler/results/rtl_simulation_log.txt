@@ -1,0 +1,2 @@
+PASS: reset, positive product, signed accumulation, enable hold, reset again (5 checks)
+source/rtl/mac_pe_tb.v:24: $finish called at 46000 (1ps)

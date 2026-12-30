@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="386" viewBox="0 0 1080 386" role="img" aria-labelledby="t d">
+<title id="t">Modeled attention latency at three link bandwidths</title>
+<desc id="d">At 64 GB/s bank-local execution wins, at 128 hybrid wins, and at 256 central execution wins. Times in microseconds. Lower is better.</desc>
+<rect width="1080" height="386" fill="#f5f8fa"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#132f45">
+<text x="32" y="40" font-size="25" font-weight="bold">Which execution site minimizes latency?</text>
+<text x="32" y="70" font-size="17" fill="#385871">Analytical latency in µs per query · 4,096 rows · 8 banks · 1 head · cold KV</text>
+<rect x="812" y="27" width="232" height="36" fill="#dbefe9" rx="5"/>
+<text x="928" y="51" font-size="16" font-weight="bold" fill="#006454" text-anchor="middle">Lowest time in each group</text>
+<g transform="translate(32 0)"><text x="0" y="115" font-size="20" font-weight="bold">64 GB/s</text>
+<text x="0" y="150" font-size="17" font-weight="400" fill="#243f53">Central</text><text x="304" y="150" text-anchor="end" font-size="17" font-weight="bold" fill="#243f53">33.182</text>
+<rect x="0" y="158" width="304" height="13" rx="2" fill="#e1e8ed"/><rect x="0" y="158" width="288.21" height="13" rx="2" fill="#7191ab"/>
+<text x="0" y="210" font-size="17" font-weight="400" fill="#243f53">Hybrid</text><text x="304" y="210" text-anchor="end" font-size="17" font-weight="bold" fill="#243f53">17.336</text>
+<rect x="0" y="218" width="304" height="13" rx="2" fill="#e1e8ed"/><rect x="0" y="218" width="150.57" height="13" rx="2" fill="#7191ab"/>
+<text x="0" y="270" font-size="17" font-weight="700" fill="#006454">Bank-local</text><text x="304" y="270" text-anchor="end" font-size="17" font-weight="bold" fill="#006454">10.094</text>
+<rect x="0" y="278" width="304" height="13" rx="2" fill="#e1e8ed"/><rect x="0" y="278" width="87.67" height="13" rx="2" fill="#007561"/>
+<text x="0" y="316" font-size="14" fill="#436277">0</text><text x="304" y="316" font-size="14" fill="#436277" text-anchor="end">35 µs</text></g>
+<g transform="translate(378 0)"><text x="0" y="115" font-size="20" font-weight="bold">128 GB/s</text>
+<text x="0" y="150" font-size="17" font-weight="400" fill="#243f53">Central</text><text x="304" y="150" text-anchor="end" font-size="17" font-weight="bold" fill="#243f53">16.798</text>
+<rect x="0" y="158" width="304" height="13" rx="2" fill="#e1e8ed"/><rect x="0" y="158" width="145.90" height="13" rx="2" fill="#7191ab"/>
+<text x="0" y="210" font-size="17" font-weight="700" fill="#006454">Hybrid</text><text x="304" y="210" text-anchor="end" font-size="17" font-weight="bold" fill="#006454">9.013</text>
+<rect x="0" y="218" width="304" height="13" rx="2" fill="#e1e8ed"/><rect x="0" y="218" width="78.28" height="13" rx="2" fill="#007561"/>
+<text x="0" y="270" font-size="17" font-weight="400" fill="#243f53">Bank-local</text><text x="304" y="270" text-anchor="end" font-size="17" font-weight="bold" fill="#243f53">10.058</text>
+<rect x="0" y="278" width="304" height="13" rx="2" fill="#e1e8ed"/><rect x="0" y="278" width="87.36" height="13" rx="2" fill="#7191ab"/>
+<text x="0" y="316" font-size="14" fill="#436277">0</text><text x="304" y="316" font-size="14" fill="#436277" text-anchor="end">35 µs</text></g>
+<g transform="translate(724 0)"><text x="0" y="115" font-size="20" font-weight="bold">256 GB/s</text>
+<text x="0" y="150" font-size="17" font-weight="700" fill="#006454">Central</text><text x="304" y="150" text-anchor="end" font-size="17" font-weight="bold" fill="#006454">8.606</text>
+<rect x="0" y="158" width="304" height="13" rx="2" fill="#e1e8ed"/><rect x="0" y="158" width="74.75" height="13" rx="2" fill="#007561"/>
+<text x="0" y="210" font-size="17" font-weight="400" fill="#243f53">Hybrid</text><text x="304" y="210" text-anchor="end" font-size="17" font-weight="bold" fill="#243f53">8.757</text>
+<rect x="0" y="218" width="304" height="13" rx="2" fill="#e1e8ed"/><rect x="0" y="218" width="76.06" height="13" rx="2" fill="#7191ab"/>
+<text x="0" y="270" font-size="17" font-weight="400" fill="#243f53">Bank-local</text><text x="304" y="270" text-anchor="end" font-size="17" font-weight="bold" fill="#243f53">10.041</text>
+<rect x="0" y="278" width="304" height="13" rx="2" fill="#e1e8ed"/><rect x="0" y="278" width="87.21" height="13" rx="2" fill="#7191ab"/>
+<text x="0" y="316" font-size="14" fill="#436277">0</text><text x="304" y="316" font-size="14" fill="#436277" text-anchor="end">35 µs</text></g>
+<path d="M32 335H1048" stroke="#cedbe4"/><text x="32" y="364" font-size="16" fill="#385871">The bank-local path sends only 4,544 bytes at every rate. Local arithmetic limits its advantage as the link gets faster.</text></g></svg>

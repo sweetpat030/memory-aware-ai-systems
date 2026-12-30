@@ -1,0 +1,8 @@
+link 113.6583 pim to hybrid
+link 251.2791 hybrid to central
+local_mac 2.042 central to hybrid
+local_mac 8.6692 hybrid to pim
+merge_ns 1082.5376 pim to hybrid
+switch from central stripe to pim aware, first lower cost at 31 steps
+switch from hybrid stripe to pim aware, first lower cost at 36 steps
+switch from pim stripe to pim aware, first lower cost at 28 steps

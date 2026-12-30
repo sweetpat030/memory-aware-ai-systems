@@ -1,0 +1,35 @@
+2026-12-30 | Windows x64 | selected output, working paths omitted | Python 3.11.9
+Icarus 12 devel driver exited 3221225477 after writing bytecode. VVP exits below are separate.
+
+cleanmi-check | exit=0
+Archive audit ONLY: 140 PASS records
+1 A_low_BW 13824 13312 13120 12992
+1 B_high_BW 13824 13312 13120 12992
+visible preactivation blocks fusion: PASS
+six C++ vs NumPy checks PASS, max abs 8.940696716308594e-08
+8 A_low_BW 22336 18240 16704 15680
+8 B_high_BW 22336 18240 16704 15680
+visible preactivation blocks fusion: PASS
+six C++ vs NumPy checks PASS, max abs 1.1920928955078125e-07
+
+cleanmi-gnucheck | exit=0
+Archive audit ONLY: 140 PASS records
+1 A_low_BW 13824 13312 13120 12992
+1 B_high_BW 13824 13312 13120 12992
+visible preactivation blocks fusion: PASS
+six C++ vs NumPy checks PASS, max abs 8.940696716308594e-08
+8 A_low_BW 22336 18240 16704 15680
+8 B_high_BW 22336 18240 16704 15680
+visible preactivation blocks fusion: PASS
+six C++ vs NumPy checks PASS, max abs 1.1920928955078125e-07
+
+mi-mac_pe_tb-sim | exit=0
+PASS: reset, positive product, signed accumulation, enable hold, reset again (5 checks)
+source/rtl/mac_pe_tb.v:24: $finish called at 46000 (1ps)
+
+Clean rebuild: Icarus components invoked directly with the original 2012 config.
+cleanmi-mac_pe_tb-pp exit=0
+cleanmi-mac_pe_tb-ivl exit=0
+cleanmi-mac_pe_tb-vvp exit=0
+PASS: reset, positive product, signed accumulation, enable hold, reset again (5 checks)
+source/rtl/mac_pe_tb.v:24: $finish called at 46000 (1ps)

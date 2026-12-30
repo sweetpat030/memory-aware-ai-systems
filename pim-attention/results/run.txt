@@ -1,0 +1,32 @@
+bank 0 [0 1] (m,l,u) (0.6931472, 1.5, array([4.5], dtype=float32))
+bank 1 [2] (m,l,u) (1.3862944, 1.0, array([10.], dtype=float32))
+dense [7.] partitioned [7.]
+central {'internal': 12, 'link_bytes': 28, 'ns': 80.90234375, 'logical_q': 0, 'physical_q': 0, 'metadata': 16, 'stats': 0, 'partial_v': 0, 'logits': 0}
+hybrid {'internal': 12, 'link_bytes': 52, 'ns': 261.396484375, 'logical_q': 4, 'physical_q': 2, 'metadata': 32, 'stats': 0, 'partial_v': 0, 'logits': 12}
+pim {'internal': 12, 'link_bytes': 58, 'ns': 311.3828125, 'logical_q': 4, 'physical_q': 2, 'metadata': 32, 'stats': 16, 'partial_v': 8, 'logits': 0}
+E1 99 checks, worst absolute 1.561070416267185e-07 max tolerance fraction 0.005146599535210189
+486 architecture rows, 162 paired configurations
+L 128 winner hybrid PIM 1378.88 ns, central/PIM 1.0423 fallback none
+L 512 winner pim PIM 2222.25 ns, central/PIM 2.0293 fallback none
+L 2048 winner pim PIM 5595.75 ns, central/PIM 3.0019 fallback none
+L 4096 winner pim PIM 10093.75 ns, central/PIM 3.2874 fallback none
+L 16384 winner pim PIM 37081.75 ns, central/PIM 3.5458 fallback none
+L 32768 winner pim PIM 73065.75 ns, central/PIM 3.5934 fallback none
+mapping contiguous winner hybrid PIM 10093.75 ns, central/PIM 0.9524 fallback none
+mapping stripe winner hybrid PIM 10093.75 ns, central/PIM 0.9524 fallback none
+mapping aware winner pim PIM 3945.11 ns, central/PIM 2.3858 fallback none
+mapping move_once winner pim PIM 175209.11 ns, central/PIM 1.0312 fallback none
+ablation base winner pim PIM 10093.75 ns, central/PIM 3.2874 fallback none
+ablation serial winner pim PIM 18029.75 ns, central/PIM 2.4052 fallback none
+ablation free_merge winner pim PIM 9700.88 ns, central/PIM 3.4205 fallback none
+ablation free_dispatch winner pim PIM 9913.75 ns, central/PIM 3.347 fallback none
+ablation unicast winner pim PIM 10121.75 ns, central/PIM 3.2783 fallback none
+ablation equal winner pim PIM 10093.75 ns, central/PIM 3.2874 fallback none
+ablation split winner central PIM 33181.76 ns, central/PIM 1.0 fallback split_KV
+ablation slow_softmax winner hybrid PIM 21286.75 ns, central/PIM 1.5588 fallback none
+ablation small winner hybrid PIM 1378.88 ns, central/PIM 1.0423 fallback none
+ablation slow_dot winner hybrid PIM 36169.38 ns, central/PIM 0.9174 fallback none
+ablation all_warm winner central PIM 10093.75 ns, central/PIM 0.4214 fallback none
+holdout h1 winner central PIM 7695.83 ns, central/PIM 0.8509 fallback none
+holdout h2 winner pim PIM 22138.02 ns, central/PIM 4.0124 fallback none
+holdout h3 winner hybrid PIM 78500.75 ns, central/PIM 1.5701 fallback none

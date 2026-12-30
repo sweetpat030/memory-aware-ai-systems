@@ -1,0 +1,146 @@
+Hardware-Aware Mini AI Compiler — actual execution log
+UTC: 2026-11-01T15:09:34.574042+00:00
+seed=20261101; FP32; batch=1,8; rtol=1e-5; atol=1e-6
+PASS | fusion_structure_b1_edgeFalse | expected=[LinearReLU,Linear] | actual=['LinearReLU', 'Linear']
+PASS | python_baseline_b1_random_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 4.284083843231201e-08}
+PASS | python_fused_b1_random_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 5.960464477539063e-08}
+PASS | cpp_baseline_b1_random_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 5.960464477539063e-08}
+PASS | cpp_fused_b1_random_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 5.960464477539063e-08}
+PASS | python_baseline_b1_zeros_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.4901161193847656e-08}
+PASS | python_fused_b1_zeros_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.4901161193847656e-08}
+PASS | cpp_baseline_b1_zeros_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.4901161193847656e-08}
+PASS | cpp_fused_b1_zeros_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.4901161193847656e-08}
+PASS | python_baseline_b1_signed_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 5.960464477539063e-08}
+PASS | python_fused_b1_signed_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.1920928955078125e-07}
+PASS | cpp_baseline_b1_signed_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.1920928955078125e-07}
+PASS | cpp_fused_b1_signed_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.1920928955078125e-07}
+PASS | python_baseline_b1_negative_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 5.960464477539063e-08}
+PASS | python_fused_b1_negative_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.1920928955078125e-07}
+PASS | cpp_baseline_b1_negative_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.7881393432617188e-07}
+PASS | cpp_fused_b1_negative_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.7881393432617188e-07}
+PASS | multi_use_fusion_guard_b1 | expected=3 | actual=3
+PASS | cost_matmul_flops_b1_A_low_BW | expected=6144 | actual=6144
+PASS | cost_bias_adds_b1_A_low_BW | expected=80 | actual=80
+PASS | cost_relu_compares_b1_A_low_BW | expected=64 | actual=64
+PASS | cost_parameter_bytes_b1_A_low_BW | expected=12608 | actual=12608
+PASS | cost_bytes_before_b1_A_low_BW | expected=13824 | actual=13824
+PASS | cost_bytes_after_b1_A_low_BW | expected=13312 | actual=13312
+PASS | cost_bytes_saved_b1_A_low_BW | expected=512 | actual=512
+PASS | cost_sram_before_b1_A_low_BW | expected=13120 | actual=13120
+PASS | cost_sram_after_b1_A_low_BW | expected=12992 | actual=12992
+PASS | time_bound_b1_A_low_BW_base | expected=13.824 | actual=13.824
+PASS | time_bound_b1_A_low_BW_fused | expected=13.312000000000001 | actual=13.312000000000001
+PASS | cost_matmul_flops_b1_B_high_BW | expected=6144 | actual=6144
+PASS | cost_bias_adds_b1_B_high_BW | expected=80 | actual=80
+PASS | cost_relu_compares_b1_B_high_BW | expected=64 | actual=64
+PASS | cost_parameter_bytes_b1_B_high_BW | expected=12608 | actual=12608
+PASS | cost_bytes_before_b1_B_high_BW | expected=13824 | actual=13824
+PASS | cost_bytes_after_b1_B_high_BW | expected=13312 | actual=13312
+PASS | cost_bytes_saved_b1_B_high_BW | expected=512 | actual=512
+PASS | cost_sram_before_b1_B_high_BW | expected=13120 | actual=13120
+PASS | cost_sram_after_b1_B_high_BW | expected=12992 | actual=12992
+PASS | time_bound_b1_B_high_BW_base | expected=0.384 | actual=0.384
+PASS | time_bound_b1_B_high_BW_fused | expected=0.384 | actual=0.384
+PASS | fusion_structure_b8_edgeFalse | expected=[LinearReLU,Linear] | actual=['LinearReLU', 'Linear']
+PASS | python_baseline_b8_random_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.7881393432617188e-07}
+PASS | python_fused_b8_random_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.1920928955078125e-07}
+PASS | cpp_baseline_b8_random_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 2.384185791015625e-07}
+PASS | cpp_fused_b8_random_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 2.384185791015625e-07}
+PASS | python_baseline_b8_zeros_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.4901161193847656e-08}
+PASS | python_fused_b8_zeros_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.4901161193847656e-08}
+PASS | cpp_baseline_b8_zeros_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.862645149230957e-08}
+PASS | cpp_fused_b8_zeros_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.862645149230957e-08}
+PASS | python_baseline_b8_signed_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.7881393432617188e-07}
+PASS | python_fused_b8_signed_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.7881393432617188e-07}
+PASS | cpp_baseline_b8_signed_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 2.384185791015625e-07}
+PASS | cpp_fused_b8_signed_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 2.384185791015625e-07}
+PASS | python_baseline_b8_negative_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.4901161193847656e-07}
+PASS | python_fused_b8_negative_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.1920928955078125e-07}
+PASS | cpp_baseline_b8_negative_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.7881393432617188e-07}
+PASS | cpp_fused_b8_negative_zero_reluFalse | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 1.7881393432617188e-07}
+PASS | multi_use_fusion_guard_b8 | expected=3 | actual=3
+PASS | cost_matmul_flops_b8_A_low_BW | expected=49152 | actual=49152
+PASS | cost_bias_adds_b8_A_low_BW | expected=640 | actual=640
+PASS | cost_relu_compares_b8_A_low_BW | expected=512 | actual=512
+PASS | cost_parameter_bytes_b8_A_low_BW | expected=12608 | actual=12608
+PASS | cost_bytes_before_b8_A_low_BW | expected=22336 | actual=22336
+PASS | cost_bytes_after_b8_A_low_BW | expected=18240 | actual=18240
+PASS | cost_bytes_saved_b8_A_low_BW | expected=4096 | actual=4096
+PASS | cost_sram_before_b8_A_low_BW | expected=16704 | actual=16704
+PASS | cost_sram_after_b8_A_low_BW | expected=15680 | actual=15680
+PASS | time_bound_b8_A_low_BW_base | expected=22.336000000000002 | actual=22.336000000000002
+PASS | time_bound_b8_A_low_BW_fused | expected=18.240000000000002 | actual=18.240000000000002
+PASS | cost_matmul_flops_b8_B_high_BW | expected=49152 | actual=49152
+PASS | cost_bias_adds_b8_B_high_BW | expected=640 | actual=640
+PASS | cost_relu_compares_b8_B_high_BW | expected=512 | actual=512
+PASS | cost_parameter_bytes_b8_B_high_BW | expected=12608 | actual=12608
+PASS | cost_bytes_before_b8_B_high_BW | expected=22336 | actual=22336
+PASS | cost_bytes_after_b8_B_high_BW | expected=18240 | actual=18240
+PASS | cost_bytes_saved_b8_B_high_BW | expected=4096 | actual=4096
+PASS | cost_sram_before_b8_B_high_BW | expected=16704 | actual=16704
+PASS | cost_sram_after_b8_B_high_BW | expected=15680 | actual=15680
+PASS | time_bound_b8_B_high_BW_base | expected=3.072 | actual=3.072
+PASS | time_bound_b8_B_high_BW_fused | expected=3.072 | actual=3.072
+PASS | fusion_structure_b1_edgeTrue | expected=[LinearReLU,Linear] | actual=['LinearReLU', 'Linear']
+PASS | python_baseline_b1_random_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | python_fused_b1_random_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | cpp_baseline_b1_random_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | cpp_fused_b1_random_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | relu_all_zero_b1_random | expected=0 | actual=0
+PASS | zero_relu_output_is_bias2_b1_random | expected=output=bias2 | actual=0.0
+PASS | python_baseline_b1_zeros_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | python_fused_b1_zeros_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | cpp_baseline_b1_zeros_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | cpp_fused_b1_zeros_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | relu_all_zero_b1_zeros | expected=0 | actual=0
+PASS | zero_relu_output_is_bias2_b1_zeros | expected=output=bias2 | actual=0.0
+PASS | python_baseline_b1_signed_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | python_fused_b1_signed_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | cpp_baseline_b1_signed_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | cpp_fused_b1_signed_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | relu_all_zero_b1_signed | expected=0 | actual=0
+PASS | zero_relu_output_is_bias2_b1_signed | expected=output=bias2 | actual=0.0
+PASS | python_baseline_b1_negative_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | python_fused_b1_negative_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | cpp_baseline_b1_negative_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | cpp_fused_b1_negative_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | relu_all_zero_b1_negative | expected=0 | actual=0
+PASS | zero_relu_output_is_bias2_b1_negative | expected=output=bias2 | actual=0.0
+PASS | fusion_structure_b8_edgeTrue | expected=[LinearReLU,Linear] | actual=['LinearReLU', 'Linear']
+PASS | python_baseline_b8_random_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | python_fused_b8_random_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | cpp_baseline_b8_random_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | cpp_fused_b8_random_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | relu_all_zero_b8_random | expected=0 | actual=0
+PASS | zero_relu_output_is_bias2_b8_random | expected=output=bias2 | actual=0.0
+PASS | python_baseline_b8_zeros_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | python_fused_b8_zeros_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | cpp_baseline_b8_zeros_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | cpp_fused_b8_zeros_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | relu_all_zero_b8_zeros | expected=0 | actual=0
+PASS | zero_relu_output_is_bias2_b8_zeros | expected=output=bias2 | actual=0.0
+PASS | python_baseline_b8_signed_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | python_fused_b8_signed_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | cpp_baseline_b8_signed_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | cpp_fused_b8_signed_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | relu_all_zero_b8_signed | expected=0 | actual=0
+PASS | zero_relu_output_is_bias2_b8_signed | expected=output=bias2 | actual=0.0
+PASS | python_baseline_b8_negative_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | python_fused_b8_negative_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | cpp_baseline_b8_negative_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | cpp_fused_b8_negative_zero_reluTrue | expected=allclose(rtol=1e-05,atol=1e-06) | actual={'max_abs_error': 0.0}
+PASS | relu_all_zero_b8_negative | expected=0 | actual=0
+PASS | zero_relu_output_is_bias2_b8_negative | expected=output=bias2 | actual=0.0
+PASS | unsupported_sigmoid_rejected | expected=ValueError | actual=True
+PASS | llvm_contains_define | expected=present | actual=True
+PASS | llvm_contains_load float | expected=present | actual=True
+PASS | llvm_contains_store float | expected=present | actual=True
+PASS | llvm_contains_fmul | expected=present | actual=True
+PASS | llvm_contains_fadd | expected=present | actual=True
+PASS | llvm_contains_br label | expected=present | actual=True
+PASS | llvm_contains_ret void | expected=present | actual=True
+PASS | execute_recompiled_LLVM_IR_b1 | expected=matches PyTorch | actual={'max_abs_error': 4.470348358154297e-08}
+PASS | execute_recompiled_LLVM_IR_b8 | expected=matches PyTorch | actual={'max_abs_error': 1.1920928955078125e-07}
+SUMMARY: 140/140 PASS
+MAX ABS ERROR vs PyTorch: 2.38418579e-07
+CPU benchmark: results/cpu_benchmark_summary.json (separate from model estimates)

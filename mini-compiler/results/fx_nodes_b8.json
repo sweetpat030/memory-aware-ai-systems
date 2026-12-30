@@ -1,0 +1,65 @@
+[
+  {
+    "name": "input_1",
+    "kind": "placeholder",
+    "target": "input",
+    "inputs": [],
+    "shape": [
+      8,
+      32
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "_0",
+    "kind": "call_module",
+    "target": "0",
+    "inputs": [
+      "input_1"
+    ],
+    "shape": [
+      8,
+      64
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "_1",
+    "kind": "call_module",
+    "target": "1",
+    "inputs": [
+      "_0"
+    ],
+    "shape": [
+      8,
+      64
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "_2",
+    "kind": "call_module",
+    "target": "2",
+    "inputs": [
+      "_1"
+    ],
+    "shape": [
+      8,
+      16
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "output",
+    "kind": "output",
+    "target": "output",
+    "inputs": [
+      "_2"
+    ],
+    "shape": [
+      8,
+      16
+    ],
+    "dtype": "torch.float32"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "L": 4096, "d": 128, "batch": 1, "banks": 8, "block": 16,
+  "layout": "stripe", "capacity": 67108864, "scratch": 32768,
+  "sram": 262144, "warm": false, "storage": 2,
+  "link": 64, "bank_bw": 32, "reduce_bw": 32, "sram_bw": 512,
+  "central_mac": 512, "local_mac": 16, "central_exp": 32, "local_exp": 2,
+  "merge_mac": 32, "merge_ns": 48, "dispatch_ns": 180, "launch_ns": 80,
+  "overlap": true, "multicast": true, "equal_mac": false,
+  "colocated": true, "migrate": false, "free_merge": false
+}

@@ -1,0 +1,9 @@
+variant,batch,profile,ops,matmul_flops,bias_adds,relu_comparisons,parameter_bytes,activation_bytes,total_bytes,arithmetic_intensity,compute_us,memory_us,launch_us,estimated_lower_bound_us,bound,peak_resident_bytes,fits_full_residency,sram_bytes,prediction_kind
+baseline,1,A_low_BW,3,6144,80,64,12608,1216,13824,0.4444444444444444,0.384,13.824,0.0,13.824,memory,13120,True,16384,"hypothetical ideal lower bound, not hardware measurement"
+fused,1,A_low_BW,2,6144,80,64,12608,704,13312,0.46153846153846156,0.384,13.312000000000001,0.0,13.312000000000001,memory,12992,True,16384,"hypothetical ideal lower bound, not hardware measurement"
+baseline,1,B_high_BW,3,6144,80,64,12608,1216,13824,0.4444444444444444,0.384,0.108,0.0,0.384,compute,13120,True,16384,"hypothetical ideal lower bound, not hardware measurement"
+fused,1,B_high_BW,2,6144,80,64,12608,704,13312,0.46153846153846156,0.384,0.10400000000000001,0.0,0.384,compute,12992,True,16384,"hypothetical ideal lower bound, not hardware measurement"
+baseline,8,A_low_BW,3,49152,640,512,12608,9728,22336,2.200573065902579,3.072,22.336000000000002,0.0,22.336000000000002,memory,16704,False,16384,"hypothetical ideal lower bound, not hardware measurement"
+fused,8,A_low_BW,2,49152,640,512,12608,5632,18240,2.694736842105263,3.072,18.240000000000002,0.0,18.240000000000002,memory,15680,True,16384,"hypothetical ideal lower bound, not hardware measurement"
+baseline,8,B_high_BW,3,49152,640,512,12608,9728,22336,2.200573065902579,3.072,0.17450000000000002,0.0,3.072,compute,16704,False,16384,"hypothetical ideal lower bound, not hardware measurement"
+fused,8,B_high_BW,2,49152,640,512,12608,5632,18240,2.694736842105263,3.072,0.14250000000000002,0.0,3.072,compute,15680,True,16384,"hypothetical ideal lower bound, not hardware measurement"

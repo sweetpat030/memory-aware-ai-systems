@@ -1,0 +1,46 @@
+[
+  {
+    "batch": 1,
+    "variant": "baseline",
+    "median_us": 1.17883,
+    "min_us": 1.11006,
+    "max_us": 1.37143,
+    "repeats": 9,
+    "iterations_per_repeat": 12000,
+    "warmup": 200,
+    "platform": "shared-host CPU; no GPU/NPU measurement"
+  },
+  {
+    "batch": 1,
+    "variant": "fused",
+    "median_us": 1.20158,
+    "min_us": 1.05862,
+    "max_us": 1.42402,
+    "repeats": 9,
+    "iterations_per_repeat": 12000,
+    "warmup": 200,
+    "platform": "shared-host CPU; no GPU/NPU measurement"
+  },
+  {
+    "batch": 8,
+    "variant": "baseline",
+    "median_us": 10.726,
+    "min_us": 9.73783,
+    "max_us": 15.1973,
+    "repeats": 9,
+    "iterations_per_repeat": 3000,
+    "warmup": 200,
+    "platform": "shared-host CPU; no GPU/NPU measurement"
+  },
+  {
+    "batch": 8,
+    "variant": "fused",
+    "median_us": 9.56534,
+    "min_us": 9.03451,
+    "max_us": 12.1301,
+    "repeats": 9,
+    "iterations_per_repeat": 3000,
+    "warmup": 200,
+    "platform": "shared-host CPU; no GPU/NPU measurement"
+  }
+]
